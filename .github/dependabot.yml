@@ -1,4 +1,7 @@
 version: 2
+# Security-only tier (PAT-448): open-pull-requests-limit 0 turns off
+# version updates. Dependabot security updates stay on in repository
+# settings and are not limited by this setting.
 updates:
   - package-ecosystem: 'npm'
     cooldown: { default-days: 7 }
@@ -8,7 +11,7 @@ updates:
       day: 'monday'
       time: '09:00'
       timezone: 'America/Los_Angeles'
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     commit-message:
       # prefix 'chore' + include 'scope' yields chore(deps): / chore(deps-dev):.
       # prefix 'chore(deps)' would emit chore(deps)(deps-dev): double scopes that
@@ -63,7 +66,7 @@ updates:
       day: 'monday'
       time: '09:00'
       timezone: 'America/Los_Angeles'
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
     commit-message:
       prefix: 'chore(ci)'
     labels:
