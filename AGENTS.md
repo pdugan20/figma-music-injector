@@ -19,7 +19,7 @@ hairline so a same-toned cover does not blend into the bubble.
 npm run verify        # All CI checks: formatting, lint, types, tests, build
 npm run watch         # Dev build, rebuilds on change
 npm run build         # Production build into dist/
-npm run type-check    # tsc --noEmit
+npm run type-check    # Type check with TypeScript 7
 npm run lint:fix      # ESLint with autofix
 npm run style:write   # Prettier formatting
 npm run lint:md       # markdownlint
@@ -28,6 +28,9 @@ npm run test:coverage # Vitest with coverage
 ```
 
 When checking for errors, run all four: `style:write`, `lint`, `type-check`, `test`.
+
+The `typescript7` package is TypeScript 7, which type checks the plugin. `typescript` stays on 6
+for typescript-eslint, so type check with `npm run type-check`. esbuild builds the plugin.
 
 ## Architecture
 
