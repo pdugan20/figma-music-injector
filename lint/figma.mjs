@@ -48,7 +48,8 @@ export default {
     'no-sync-getters': {
       create: (context) => ({
         MemberExpression(node) {
-          if (!node.computed && has(GETTERS, node.property.name)) {
+          const isWrite = node.parent.type === 'AssignmentExpression' && node.parent.left === node
+          if (!isWrite && !node.computed && has(GETTERS, node.property.name)) {
             const message = 'Use ' + GETTERS[node.property.name] + ' with dynamic page loading.'
             context.report({ node, message })
           }
