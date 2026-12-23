@@ -25,19 +25,12 @@ updates:
       - 'pdugan20'
     assignees:
       - 'pdugan20'
-    # typescript-eslint needs TypeScript below 6.1, so the typescript package
-    # stays on 6. The typescript7 alias is TypeScript 7 and does the type check.
-    ignore:
-      - dependency-name: 'typescript'
-        versions:
-          - '>=7'
     groups:
       development-dependencies:
         patterns:
           - '@types/*'
-          - 'eslint*'
-          - 'prettier*'
-          - '@typescript-eslint/*'
+          - 'oxlint*'
+          - 'oxfmt'
           - 'webpack*'
           - 'ts-*'
         update-types:
@@ -48,9 +41,8 @@ updates:
           - '*'
         exclude-patterns:
           - '@types/*'
-          - 'eslint*'
-          - 'prettier*'
-          - '@typescript-eslint/*'
+          - 'oxlint*'
+          - 'oxfmt'
           - 'webpack*'
           - 'ts-*'
         update-types:
