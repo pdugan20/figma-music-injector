@@ -28,6 +28,6 @@ npm run watch         # Dev build, rebuilds on change
 npm run build         # Production build into dist/
 npm test              # Run tests
 npm run test:coverage # Tests with coverage
-npm run lint:fix      # ESLint with autofix
-npm run style:write   # Prettier formatting
+npm run lint:fix      # Oxlint with autofix
+npm run style:write   # Oxfmt formatting
 ```

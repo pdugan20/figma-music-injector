@@ -20,8 +20,8 @@ npm run verify        # All CI checks: formatting, lint, types, tests, build
 npm run watch         # Dev build, rebuilds on change
 npm run build         # Production build into dist/
 npm run type-check    # Type check with TypeScript 7
-npm run lint:fix      # ESLint with autofix
-npm run style:write   # Prettier formatting
+npm run lint:fix      # Oxlint with autofix
+npm run style:write   # Oxfmt formatting
 npm run lint:md       # markdownlint
 npm test              # Vitest
 npm run test:coverage # Vitest with coverage
@@ -29,8 +29,8 @@ npm run test:coverage # Vitest with coverage
 
 When checking for errors, run all four: `style:write`, `lint`, `type-check`, `test`.
 
-The `typescript7` package is TypeScript 7, which type checks the plugin. `typescript` stays on 6
-for typescript-eslint, so type check with `npm run type-check`. esbuild builds the plugin.
+TypeScript 7 type checks the plugin and esbuild builds it. `lint/figma.mjs` holds the Oxlint rules for
+dynamic page loading.
 
 ## Architecture
 
