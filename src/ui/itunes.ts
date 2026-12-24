@@ -1,4 +1,5 @@
 import { TrackEntry } from '../types'
+import { loadJsonp } from './jsonp'
 
 const SEARCH_URL = 'https://itunes.apple.com/search'
 
@@ -12,10 +13,13 @@ export function upgradeArtwork(url: string, size = '200x200'): string {
   return (url || '').replace('100x100', size)
 }
 
-export async function searchTracks(query: string, limit = 12): Promise<TrackEntry[]> {
+export async function searchTracks(
+  query: string,
+  limit = 12,
+  load: (url: string) => Promise<unknown> = loadJsonp
+): Promise<TrackEntry[]> {
   const url = `${SEARCH_URL}?term=${encodeURIComponent(query)}&media=music&entity=song&limit=${limit}`
-  const res = await fetch(url)
-  const json = (await res.json()) as { results?: ITunesTrack[] }
+  const json = (await load(url)) as { results?: ITunesTrack[] }
   return (json.results || []).map((t) => ({
     trackName: t.trackName || '',
     artistName: t.artistName || '',
