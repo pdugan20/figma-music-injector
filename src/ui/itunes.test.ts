@@ -10,15 +10,10 @@ describe('itunes', () => {
   })
 
   it('searchTracks maps results to TrackEntry with 200x200 art and null color', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        json: async () => ({
-          results: [{ trackName: 'T', artistName: 'A', artworkUrl100: 'https://x/100x100bb.jpg' }],
-        }),
-      })
-    )
-    const tracks = await searchTracks('q')
+    const load = vi.fn().mockResolvedValue({
+      results: [{ trackName: 'T', artistName: 'A', artworkUrl100: 'https://x/100x100bb.jpg' }],
+    })
+    const tracks = await searchTracks('q', 12, load)
     expect(tracks).toEqual([
       {
         trackName: 'T',
@@ -27,6 +22,22 @@ describe('itunes', () => {
         dominantColor: null,
       },
     ])
+  })
+
+  it('searchTracks does not use fetch, which Apple blocks for plugins', async () => {
+    const fetchSpy = vi.fn()
+    vi.stubGlobal('fetch', fetchSpy)
+    const load = vi.fn().mockResolvedValue({ results: [] })
+    await searchTracks('el scorcho & more', 5, load)
+    expect(fetchSpy).not.toHaveBeenCalled()
+    expect(load).toHaveBeenCalledWith(
+      'https://itunes.apple.com/search?term=el%20scorcho%20%26%20more&media=music&entity=song&limit=5'
+    )
+  })
+
+  it('searchTracks passes a failed request on to the caller', async () => {
+    const load = vi.fn().mockRejectedValue(new Error('timed out'))
+    await expect(searchTracks('q', 12, load)).rejects.toThrow('timed out')
   })
 
   it('fetchArtworkBytes returns a byte array on success', async () => {

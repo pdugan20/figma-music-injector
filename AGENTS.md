@@ -41,7 +41,8 @@ the thin IO / DOM / Figma shells so it can be unit-tested.
   acquiring the target instance (kit-dependent today); `fill.ts` applies text, artwork, and
   `theme.ts` color decisions; `bubble-schema.ts` holds the layer-name and variant-property
   contract.
-- `src/ui/` — vanilla-DOM UI. `itunes.ts` (search), `dominant-color.ts` (artwork color),
+- `src/ui/` — vanilla-DOM UI. `itunes.ts` (search), `jsonp.ts` (loads search results, because
+  Apple blocks `fetch` from a plugin's null origin), `dominant-color.ts` (artwork color),
   `recents.ts`, `render.ts`, `featured.ts`, wired by `main.ts`.
 - `src/shared/color.ts` — color math shared by both threads.
 - `build.mjs` — esbuild: bundles the plugin and inlines the UI bundle into `dist/ui.html`.
